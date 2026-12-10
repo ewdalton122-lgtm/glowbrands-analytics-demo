@@ -2,7 +2,7 @@
    The top-bar Intro button brings it back. Captions are drawn from the VTT track so they match the brand. */
 (function () {
   const B = window.GD.brand;
-  const V = "glw012";
+  const V = "glw013";
   const Q = location.search;
   const FORCE = /[?&]intro\b/.test(Q);
   const SKIP = /[?&](auto|fast)\b/.test(Q) || !!location.hash;

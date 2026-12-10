@@ -30,8 +30,8 @@ window.GD = (function () {
       "Illustrative demo built by Salesforce for Glow Brands. All figures are sample data unless labeled otherwise. Product capabilities and timelines are subject to change; see official Salesforce and Microsoft documentation.",
     footerShort: "Illustrative demo with sample data. Built for Glow Brands by your Salesforce account team.",
     tagline: "Providing a healthier, happier, more confident you.",
-    ctaEmail: "edalton@salesforce.com",
-    ctaCc: "gstephens@salesforce.com",
+    ctaEmail: "jearls@salesforce.com",
+    ctaCc: "edalton@salesforce.com,gstephens@salesforce.com",
     ctaSubject: "Glow Brands · Tableau Next working session",
     /* Glow-shared program facts (brief §6); labeled where shown. */
     stats: [
@@ -67,7 +67,8 @@ window.GD = (function () {
 
   /* ---------------------------------------------------------------- your Salesforce team (contact cards) */
   const team = [
-    { name: "Eric Dalton", title: "Account Executive", role: "Your account executive", email: "edalton@salesforce.com", photo: "assets/team/eric-dalton.jpg", initials: "ED" },
+    { name: "Justin Earls", title: "Account Executive", role: "Your account executive", email: "jearls@salesforce.com", photo: "assets/team/justin-earls.jpg", initials: "JE" },
+    { name: "Eric Dalton", title: "Solutions Engineer", role: "Your solutions engineer", email: "edalton@salesforce.com", photo: "assets/team/eric-dalton.jpg", initials: "ED" },
     { name: "Grant Stephens", title: "RVP, Sales", role: "Your executive sponsor", email: "gstephens@salesforce.com", photo: "assets/team/grant-stephens.jpg", initials: "GS" },
   ];
 
