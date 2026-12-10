@@ -2,4 +2,4 @@
 
 Interactive demo site built by Salesforce for Glow Brands. Illustrative demo with sample data.
 
-Open: https://edalton122.github.io/glowbrands-analytics-demo/#short/hero
+Open: https://ewdalton122-lgtm.github.io/glowbrands-analytics-demo/#short/hero
