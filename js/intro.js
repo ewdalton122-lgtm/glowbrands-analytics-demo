@@ -2,10 +2,10 @@
    The top-bar Intro button brings it back. Captions are drawn from the VTT track so they match the brand. */
 (function () {
   const B = window.GD.brand;
-  const V = "glw013";
+  const V = "glw014";
   const Q = location.search;
   const FORCE = /[?&]intro\b/.test(Q);
-  const SKIP = /[?&](auto|fast)\b/.test(Q) || !!location.hash;
+  const SKIP = !document.documentElement.classList.contains("ri-boot");
   const FALLBACK_CH = [{ t: 0, label: "Why Tableau Next" }, { t: 120, label: "How to use this site" }];
   const ICON = {
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
@@ -13,6 +13,7 @@
     sound: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     muted: '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     cc: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    right: '<svg viewBox="0 0 24 24"><path d="M4 12h15M12.5 5.5L19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     down: '<svg viewBox="0 0 24 24"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
   const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
@@ -22,6 +23,7 @@
   el.innerHTML = `
     <div class="ri-glow" aria-hidden="true"></div>
     <header class="ri-top"><img src="${B.logoWhite}" alt="Glow Brands"/><div><b>${B.topTitle}</b><span>${B.topSub}</span></div></header>
+    <div class="ri-body"><div class="ri-main">
     <div class="ri-stage"><div class="ri-frame">
       <video class="ri-video" playsinline preload="${SKIP && !FORCE ? "none" : "auto"}" poster="assets/video/poster.jpg?v=${V}">
         <source src="assets/video/intro.mp4?v=${V}" type="video/mp4"/>
@@ -41,7 +43,8 @@
       <div class="ri-chapters"></div>
       <span class="ri-time">0:00</span>
     </div>
-    <button class="ri-rail" type="button" aria-label="Enter the demo"><span class="ri-fill"></span><span class="ri-rail-t"><small>Next</small><b>Enter the demo</b><em>Choose the short path or the full run</em></span><span class="ri-arrow">${ICON.down}</span></button>`;
+    </div>
+    <button class="ri-rail" type="button" aria-label="Enter the demo"><span class="ri-fill"></span><span class="ri-rail-t"><small>Next</small><b>Enter the demo</b><em>Choose the short path or the full run</em></span><span class="ri-arrow">${ICON.right}</span></button></div>`;
   document.body.appendChild(el);
 
   const q = (s) => el.querySelector(s);
@@ -60,7 +63,7 @@
       const s = chapters[i].t, e = chapters[i + 1] ? chapters[i + 1].t : d;
       b.querySelector("u").style.width = Math.max(0, Math.min(1, (t - s) / (e - s))) * 100 + "%"; b.classList.toggle("on", t >= s && t < e);
     });
-    fill.style.width = (t / d) * 100 + "%";
+    rail.style.setProperty("--p", (t / d) * 100 + "%");
   }
   function setPlayIcon() { bPlay.innerHTML = video.paused ? ICON.play : ICON.pause; bPlay.setAttribute("aria-label", video.paused ? "Play" : "Pause"); }
   function setMuteIcon() { bMute.innerHTML = video.muted ? ICON.muted : ICON.sound; pill.hidden = !video.muted || video.paused; }
