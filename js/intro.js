@@ -2,7 +2,7 @@
    The top-bar Intro button brings it back. Captions are drawn from the VTT track so they match the brand. */
 (function () {
   const B = window.GD.brand;
-  const V = "glw015";
+  const V = "glw016";
   const Q = location.search;
   const FORCE = /[?&]intro\b/.test(Q);
   const SKIP = !document.documentElement.classList.contains("ri-boot");
@@ -81,6 +81,7 @@
   renderChapters();
 
   function show() {
+    rail.classList.remove("pulse-r");
     open = true; document.documentElement.classList.add("ri-on"); el.classList.add("on"); el.classList.remove("up");
     if (video.preload === "none") { video.preload = "auto"; video.load(); }
     video.muted = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); setPlayIcon(); setMuteIcon();
@@ -92,7 +93,7 @@
   }
   video.addEventListener("timeupdate", tick); video.addEventListener("loadedmetadata", () => { renderChapters(); tick(); });
   video.addEventListener("play", () => { setPlayIcon(); setMuteIcon(); }); video.addEventListener("pause", () => { setPlayIcon(); setMuteIcon(); });
-  video.addEventListener("ended", () => rail.classList.add("pulse-r"));
+  video.addEventListener("ended", () => { rail.classList.add("pulse-r"); setTimeout(() => { if (open && video.ended) hide(); }, 1500); });
   video.addEventListener("error", () => q(".ri-miss").hidden = false, true);
   video.querySelector("source").addEventListener("error", () => { q(".ri-miss").hidden = false; });
   bPlay.addEventListener("click", () => (video.paused ? video.play() : video.pause()));

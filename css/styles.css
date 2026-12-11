@@ -802,7 +802,7 @@ b, strong { font-weight: 700; }
 }
 
 /* ---------------------------------------------------------------- intro video floor */
-.ri { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; background: radial-gradient(1100px 600px at 80% 110%, rgba(252, 205, 9, .26), transparent 60%), linear-gradient(160deg, #161311, #2C2927); color: #fff; transition: transform .9s cubic-bezier(.7, 0, .2, 1); --top: 58px; --bar: 58px; --rail: 150px; }
+.ri { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; background: radial-gradient(1100px 600px at 80% 110%, rgba(252, 205, 9, .26), transparent 60%), linear-gradient(160deg, #161311, #2C2927); color: #fff; transition: transform .9s cubic-bezier(.7, 0, .2, 1); --top: 58px; --bar: 58px; --rail: 68px; }
 .ri.on { display: flex; }
 .ri.up { transform: translateY(-100%); }
 html.ri-boot .ri { display: flex; }
@@ -839,14 +839,15 @@ html.ri-on body { overflow: hidden; }
 .ri-chapters button.on { color: #fff; }
 .ri-time { font-size: 12px; color: #BFB4A8; font-variant-numeric: tabular-nums; min-width: 84px; text-align: right; }
 /* rail: a vertical bar on the right that fills bottom-to-top as the video plays */
-.ri-rail { --p: 0%; position: relative; flex: none; width: var(--rail); align-self: stretch; margin: 6px 0 calc(var(--bar) + 6px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 14px; padding: 18px 16px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(252, 205, 9, .4); color: #fff; overflow: hidden; text-align: left; transition: background .2s; }
+.ri-rail { --p: 0%; position: relative; flex: none; width: var(--rail); align-self: stretch; margin: 6px 0 calc(var(--bar) + 6px); display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 0 12px; border-radius: 16px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(252, 205, 9, .4); color: #fff; overflow: hidden; text-align: left; transition: background .2s; }
 .ri-rail:hover { background: rgba(255, 255, 255, .12); }
 .ri-fill { position: absolute; left: 0; right: 0; bottom: 0; height: var(--p); background: linear-gradient(0deg, rgba(252, 205, 9, .28), rgba(252, 205, 9, .08)); pointer-events: none; }
 .ri-fill::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-.ri-rail-t { position: relative; display: flex; flex-direction: column; line-height: 1.2; }
+.ri-rail-t { position: relative; display: flex; flex-direction: column; line-height: 1.2; writing-mode: vertical-rl; transform: rotate(180deg); align-items: center; white-space: nowrap; }
+.ri-rail-t em { display: none; }
 .ri-rail-t small { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
-.ri-rail-t b { font-family: var(--serif); font-size: 21px; margin: 4px 0 6px; } .ri-rail-t em { font-style: normal; font-size: 12px; color: #CFC5BA; }
-.ri-arrow { position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: #2C2927; display: grid; place-items: center; flex: none; }
+.ri-rail-t b { font-family: var(--serif); font-size: 20px; margin: 0 2px; } .ri-rail-t em { font-style: normal; font-size: 12px; color: #CFC5BA; }
+.ri-arrow { position: relative; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: #2C2927; display: grid; place-items: center; flex: none; }
 .ri-arrow svg { width: 22px; height: 22px; }
 .ri-rail.pulse-r { animation: ready 1.6s infinite; }
 @media (max-width: 900px) {
@@ -858,6 +859,8 @@ html.ri-on body { overflow: hidden; }
   .ri-bar { flex-wrap: wrap; height: auto; padding: 8px 0; }
   .ri-chapters { order: 3; width: 100%; flex-basis: 100%; }
   .ri-rail { width: 100%; margin: 0; flex-direction: row; justify-content: space-between; align-items: center; padding: 12px 14px 12px 20px; }
+  .ri-rail-t { writing-mode: horizontal-tb; transform: none; align-items: flex-start; }
+  .ri-rail-t em { display: block; }
   .ri-fill { top: 0; bottom: 0; right: auto; height: auto; width: var(--p); }
   .ri-fill::after { left: auto; right: 0; top: 0; bottom: 0; width: 2px; height: auto; }
 }
