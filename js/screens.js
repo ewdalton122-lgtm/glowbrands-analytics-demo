@@ -1,6 +1,6 @@
 /* Left pane: "what your people see". Each screen returns HTML for the device frame.
    Elements with data-tap="x" become the pulsing guided-click target when the runner asks for x.
-   All UI is illustrative (simulated Tableau Next, Data 360, Slack and Marketing Cloud screens). */
+   All UI is illustrative (simulated Tableau Next, Data 360, Microsoft Teams and Marketing Cloud screens). */
 window.Screens = (function () {
   const D = window.GD, Ch = window.Charts, esc = Ch.esc, K = Ch.fmtK, $ = Ch.fmt$, P = Ch.pct;
   const ST = { brand: "All", salon: "Louisville · Middletown", underneath: false };
@@ -66,7 +66,7 @@ window.Screens = (function () {
     { t: "Define metrics", min: 6, do: "Create EFT Retention Rate, PIF→EFT Shift, SMS Opt-ins, App Adoption % and Winback Redemption." },
     { t: "Build vizzes", min: 10, do: "Drag and drop four vizzes on the shared model." },
     { t: "Assemble the dashboard", min: 8, do: "Drop vizzes and metrics into Dashboard Builder, add Brand and Franchise/Corporate filters, add a “Send winback offer” action." },
-    { t: "Ask and share", min: 2, do: "Ask Concierge a question in plain English, then share the answer to Slack." },
+    { t: "Ask and share", min: 2, do: "Ask Concierge a question in plain English, then share the answer to Teams." },
   ];
   const cum = (i) => BUILD.slice(0, i + 1).reduce((a, b) => a + b.min, 0);
   function builder(o = {}) {
@@ -253,23 +253,27 @@ window.Screens = (function () {
     </div>`;
   }
 
-  /* ================================================================ 6.1 Slack loop */
+  /* ================================================================ 6.1 Microsoft Teams loop */
   function slack(o = {}) {
     const s = o.stage || 0;
     const loop = ["See", "Ask", "Act"].map((t, k) => `<span class="${s > k ? "done" : s === k ? "cur" : ""}">${k + 1} · ${t}</span>`).join("");
-    return `<div class="app slk">
-      <div class="slk-side"><b>Glow Brands</b><span class="on"># marketing-insights</span><span># salon-ops</span><span># analytics</span><span># leadership</span><small>Apps</small><span>Tableau Next</span><span>Agentforce</span></div>
-      <div class="slk-main"><div class="slk-top"># marketing-insights <span class="badge-ill">Illustrative UI</span><span class="loop">${loop}</span></div>
+    const rail = [["Activity", "A"], ["Chat", "C"], ["Teams", "T", 1], ["Calendar", "Ca"], ["Apps", "+"]].map(([l, i, on]) => `<span class="${on ? "on" : ""}"><i>${i}</i>${l}</span>`).join("");
+    const tb = `<span class="bot tb">${ICON.chart || "TN"}</span>`;
+    return `<div class="app slk tms">
+      <div class="tms-rail">${rail}</div>
+      <div class="slk-side"><b>Marketing</b><span class="on">Insights</span><span>Salon Ops</span><span>Analytics</span><span>Leadership</span><small>Apps</small><span>Tableau</span></div>
+      <div class="slk-main"><div class="slk-top"><span class="tms-h">Insights</span><span class="tms-tabs"><u class="on">Posts</u><u>Tableau Next</u></span><span class="badge-ill">Illustrative UI</span><span class="loop">${loop}</span></div>
         <div class="slk-feed">
-          <div class="slk-m"><span class="bot">TN</span><div><b>Tableau Next</b> <small>Mon 8:00 AM · weekly digest</small>
-            <div class="digest"><div><small>SMS opt-ins this week</small><b>+5.9K</b><em>210.4K total</em></div><div><small>Top salons by EFT growth</small><b>Louisville · Middletown<br>Nashville · Franklin<br>Lexington · Hamburg</b></div><div><small>At-risk segment</small><b>EFT · no visit 30d</b><em>2,190 guests</em></div></div>
-            <button class="btn xs ghost">Open in Tableau Next</button></div></div>
-          ${s >= 0 ? `<div class="slk-m alert"><span class="bot">TN</span><div><b>Tableau Next</b> <small>Mon 9:12 AM · metric alert</small><p>⚠ <b>EFT churn at 12 salons up 2.1 pts WoW</b> · mostly franchise salons in Cincinnati and Indianapolis.</p>${s === 0 ? `<button class="btn xs" data-tap="why">Reply in thread: “Why?”</button>` : ""}</div></div>` : ""}
-          ${s >= 1 ? `<div class="slk-th"><div class="slk-m"><span class="ava sm">VP</span><div><b>VP Marketing</b> <small>9:14 AM</small><p>Why?</p></div></div>
-            <div class="slk-m"><span class="bot ag">AF</span><div><b>Agent</b> <small>9:14 AM · grounded in Guest Retention</small><p>4 of the 12 logged UV-bed downtime this month, and those guests' visits fell 31% before they cancelled. 1,284 lapsed EFT guests are reachable by SMS.</p>${s === 1 ? `<button class="btn xs gold" data-tap="act">Activate winback segment to Marketing Cloud</button>` : ""}</div></div></div>` : ""}
+          ${s >= 2 ? "" : `<div class="tms-post"><div class="slk-m">${tb}<div><b>Tableau</b> <small>Mon 8:00 AM · weekly metrics digest</small>
+            ${s === 0 ? `<div class="digest"><div><small>SMS opt-ins this week</small><b>+5.9K</b><em>210.4K total</em></div><div><small>Top EFT growth</small><b>Louisville</b><em>Middletown salon</em></div><div><small>At-risk segment</small><b>EFT · no visit 30d</b><em>2,190 guests</em></div></div>
+            <button class="btn xs ghost">Open in Tableau Next</button>` : `<p class="tms-mini">SMS opt-ins +5.9K · at-risk EFT segment 2,190 guests</p>`}</div></div></div>`}
+          <div class="tms-post alert"><div class="slk-m alert">${tb}<div><b>Tableau</b> <small>Mon 9:12 AM · metric alert</small><p>⚠ <b>EFT churn at 12 salons up 2.1 pts WoW</b> · mostly franchise salons in Cincinnati and Indianapolis.</p></div></div>
+            ${s >= 1 ? `<div class="slk-th"><div class="slk-m"><span class="ava sm">VP</span><div><b>VP Marketing</b> <small>9:14 AM</small><p>Why?</p></div></div>
+            <div class="slk-m"><span class="bot ag">TA</span><div><b>Tableau Agent</b> <small>9:14 AM · grounded in Guest Retention</small><p>4 of the 12 logged UV-bed downtime this month, and those guests' visits fell 31% before they cancelled. 1,284 lapsed EFT guests are reachable by SMS.</p>${s === 1 ? `<button class="btn xs gold" data-tap="act">Run winback action (Salesforce Flow)</button>` : ""}</div></div></div>` : ""}
+            <div class="tms-reply">${s === 0 ? `<button class="btn xs" data-tap="why">Reply: “Why?”</button>` : `<span>Reply</span>`}</div></div>
           ${s >= 2 ? `<div class="slk-ok">${ICON.check} <div><b>Winback segment activated</b><span>1,284 guests → Marketing Cloud journey “Lapsed / Winback” · consent respected · no CSV</span></div></div>` : ""}
         </div>
-        <div class="slk-in">Message #marketing-insights</div></div>
+        <div class="slk-in">Start a post in Insights</div></div>
     </div>`;
   }
 

@@ -29,7 +29,7 @@ window.Acts = (function () {
     "4:it": { matters: ["0 copies of guest data for analytics", "No queries against production Azure SQL", "Same permissions as Data 360 and Salesforce"] },
     "5:vpm": { matters: ["Plain-English questions, answered from governed semantics", "Every answer shows how it was computed", "Answers turn into segments and offers"] },
     "5:ana": { q: "Can we trust a plain-English answer?", matters: ["“How I got this”: model, metrics, fields and filters", "The same number in every dashboard and every answer", "No per-question capacity to size"] },
-    "6:vpm": { matters: ["Insights arrive in the Slack channel where marketing already works", "Ask “why?” in the thread", "Activate a winback segment to Marketing Cloud, no CSV"] },
+    "6:vpm": { matters: ["Insights arrive in the Teams channel where marketing already works", "Ask “why?” in the thread", "Activate a winback segment to Marketing Cloud, no CSV"] },
   };
 
   const frames = {
@@ -42,7 +42,7 @@ window.Acts = (function () {
     ops: { label: "Salon ops · Tableau Next", sub: "Salon Daily · works on a tablet", device: "laptop", color: "#008877" },
     it: { label: "CTO / IT · Tableau Next", sub: "Admin · Data access", device: "laptop", color: "#2C2927" },
     conc: { label: "Anyone · Concierge in Tableau Next", sub: "Grounded in the Guest Retention model", device: "laptop", color: "#EF6079" },
-    slack: { label: "VP Marketing · Slack", sub: "#marketing-insights", device: "laptop", color: "#EF6079" },
+    slack: { label: "VP Marketing · Microsoft Teams", sub: "Marketing › Insights", device: "laptop", color: "#EF6079" },
   };
 
   /* small helpers */
@@ -106,7 +106,7 @@ window.Acts = (function () {
 
     /* ---------- Chapter 3: Build it live */
     {
-      id: "3.1", act: "3", short: true, persona: "ana", pill: "Object → dashboard in ~40 min", title: "From a Data 360 object to a shared dashboard", frame: frames.build, products: ["Tableau Next", "Tableau Semantics", "Concierge", "Slack"],
+      id: "3.1", act: "3", short: true, persona: "ana", pill: "Object → dashboard in ~40 min", title: "From a Data 360 object to a shared dashboard", frame: frames.build, products: ["Tableau Next", "Tableau Semantics", "Concierge", "Microsoft Teams"],
       desc: "Same data, same semantics, no exports. Each step is something your analyst does in Tableau Next. Press Next step, or Auto-play the whole build in about a minute.",
       why: "First governed dashboard: ~40 minutes (illustrative target). No new pipeline. No capacity to size.",
       async run(x) {
@@ -120,7 +120,7 @@ window.Acts = (function () {
           { path: ["sem", "metrics"], tag: ["metrics", "5 certified metrics"], eng: "metrics.create · EFT Retention Rate, PIF→EFT Shift, SMS Opt-ins, App Adoption %, Winback Redemption", exec: "Metrics everyone reuses" },
           { path: ["metrics", "dash"], tag: ["dash", "4 vizzes"], eng: "viz.create × 4 · bar, line, funnel, heatmap · on semantic model Guest Retention", exec: "Four vizzes on the shared model" },
           { path: ["dash", "flow"], tag: ["flow", "Send winback offer"], eng: "dashboard.assemble · filters Brand, Ownership · action → Flow Send_Winback_Offer", exec: "A dashboard that can take action" },
-          { path: ["metrics", "agent", "ask"], then: ["agent", "slack"], tag: ["slack", "shared to #marketing-insights"], eng: "concierge.ask · model Guest Retention · metric EFT Net Change · share → Slack", exec: "Ask in plain English, then share to Slack" },
+          { path: ["metrics", "agent", "ask"], then: ["agent", "slack"], tag: ["slack", "shared to Teams · Insights"], eng: "concierge.ask · model Guest Retention · metric EFT Net Change · share → Microsoft Teams", exec: "Ask in plain English, then share to Teams" },
         ];
         for (k = 0; k < 7; k++) {
           x.render();
@@ -135,7 +135,7 @@ window.Acts = (function () {
           await N(x, b.eng, b.exec);
         }
         k = 7; x.render(); C.setTimer(40);
-        C.lineage("Built in this session", [["Data 360 DMOs", "Individual · Membership · Visit · Salon", "read in place"], ["Tableau Semantics", "Guest Retention", "4 terms · 2 calc fields"], ["Metrics", "5 certified", "reusable"], ["Dashboard", "Salon Retention Command Center", "Flow action"], ["Shared", "Slack · #marketing-insights", "Concierge answer"]]);
+        C.lineage("Built in this session", [["Data 360 DMOs", "Individual · Membership · Visit · Salon", "read in place"], ["Tableau Semantics", "Guest Retention", "4 terms · 2 calc fields"], ["Metrics", "5 certified", "reusable"], ["Dashboard", "Salon Retention Command Center", "Flow action"], ["Shared", "Teams · Marketing › Insights", "Concierge answer"]]);
         await finish(x, [{ l: "First governed dashboard", v: "~40 min", s: "illustrative target", state: "ok" }, { l: "New pipelines", v: "0", state: "ok" }, { l: "Copies made", v: "0", state: "ok" }, { l: "Capacity to size", v: "None", state: "ok" }], "First governed dashboard: ~40 minutes. No new pipeline. No capacity to size.");
       },
     },
@@ -278,24 +278,24 @@ window.Acts = (function () {
 
     /* ---------- Chapter 6: Act on it */
     {
-      id: "6.1", act: "6", short: true, persona: "vpm", pill: "See · Ask · Act in Slack", title: "Don't just see it. Act on it, in the same place.", frame: frames.slack, products: ["Slack", "Tableau Next", "Flow", "Marketing Cloud"],
-      desc: "Tableau Next shares live metrics and dashboards into Slack, dashboards can trigger Salesforce Flows, and the same Data 360 segments power Marketing Cloud journeys.",
+      id: "6.1", act: "6", short: true, persona: "vpm", pill: "See · Ask · Act in Teams", title: "Don't just see it. Act on it, in the same place.", frame: frames.slack, products: ["Microsoft Teams", "Tableau Next", "Flow", "Marketing Cloud"],
+      desc: "Tableau Next shares live metrics and dashboards into Microsoft Teams, where anyone can ask Tableau Agent a follow-up. Dashboards can trigger Salesforce Flows, and the same Data 360 segments power Marketing Cloud journeys.",
       why: "An insight becomes a campaign without a CSV in between.",
       async run(x) {
         let st = 0; x.left(() => S.slack({ stage: st }));
         C.focus(["metrics", "dash", "agent", "slack", "flow", "mc", "consent", "gov"]);
         await C.packet(["metrics", "dash", "slack"], x.alive); C.tag("slack", "metric alert");
-        await N(x, "alert · metric EFT Churn Rate · 12 salons +2.1 pts WoW · posted to #marketing-insights", "See: the alert lands where marketing works");
+        await N(x, "alert · metric EFT Churn Rate · 12 salons +2.1 pts WoW · posted to Teams · Marketing › Insights", "See: the alert lands where marketing works");
         C.caption("Ask: reply “Why?” in the thread.");
         await x.tap("why"); st = 1; x.render();
         await C.packet(["slack", "agent", "metrics"], x.alive); C.tag("agent", "grounded answer", "new");
-        await N(x, "agent · drivers: equipment downtime (4 salons), visit decline −31% pre-cancel · reachable 1,284", "Ask: the agent answers in the thread");
-        C.caption("Act: activate the winback segment.");
+        await N(x, "agent · drivers: equipment downtime (4 salons), visit decline −31% pre-cancel · reachable 1,284", "Ask: Tableau Agent answers in the thread");
+        C.caption("Act: run the winback action.");
         await x.tap("act"); st = 2; x.render();
         await C.packet(["slack", "flow", "mc"], x.alive); C.packet(["consent", "mc"], x.alive); C.tag("mc", "winback journey · 1,284", "new");
         x.toast("Winback segment activated: 1,284 guests → Marketing Cloud “Lapsed / Winback” journey (sample).");
         await N(x, "flow Activate_Segment · Data 360 segment Lapsed_EFT_30d → Marketing Cloud journey · consent filter applied", "Act: the segment goes to Marketing Cloud");
-        await finish(x, [{ l: "See", v: "Slack alert" }, { l: "Ask", v: "In thread" }, { l: "Act", v: "Winback live", state: "ok" }, { l: "CSVs", v: "0", state: "ok" }], "See it, ask why, act, in one place.");
+        await finish(x, [{ l: "See", v: "Teams alert" }, { l: "Ask", v: "In thread" }, { l: "Act", v: "Winback live", state: "ok" }, { l: "CSVs", v: "0", state: "ok" }], "See it, ask why, act, in one place.");
       },
     },
 

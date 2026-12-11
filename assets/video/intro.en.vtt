@@ -1,165 +1,125 @@
 WEBVTT
 
 1
-00:00:01.300 --> 00:00:04.835
-Welcome. Salesforce built this site for Glow Brands.
+00:00:01.200 --> 00:00:04.095
+Salesforce built this site for Glow Brands.
 
 2
-00:00:04.835 --> 00:00:08.832
-In the next few minutes, you'll see why we built it, and how to use it.
-
-3
-00:00:08.832 --> 00:00:10.567
+00:00:04.095 --> 00:00:05.830
 You unified the data.
 
-4
-00:00:10.567 --> 00:00:12.917
+3
+00:00:05.830 --> 00:00:08.179
 Now let your data answer back.
 
+4
+00:00:08.629 --> 00:00:13.409
+Across 350+ Sun Tan City and Wellness City locations,
+
 5
-00:00:13.467 --> 00:00:17.869
-Glow Brands helps people look good, feel good, and feel confident.
+00:00:13.409 --> 00:00:15.442
+every visit creates data.
 
 6
-00:00:17.869 --> 00:00:20.889
-Across 350+ locations,
+00:00:15.442 --> 00:00:19.668
+And your team already unified it, in Data 360.
 
 7
-00:00:20.889 --> 00:00:26.502
-Sun Tan City, Wellness City, and your Planet Fitness clubs welcome guests every day.
-
-8
-00:00:26.502 --> 00:00:31.872
-Behind every visit is data: memberships, modalities, opt-ins and salons.
-
-9
-00:00:31.872 --> 00:00:36.546
-And your team has already brought it together, in Data 360.
-
-10
-00:00:36.996 --> 00:00:39.073
+00:00:20.118 --> 00:00:22.195
 Your leadership put it plainly.
 
-11
-00:00:39.073 --> 00:00:42.145
-The comp is growing, but PIFs are dropping.
-
-12
-00:00:42.145 --> 00:00:44.684
-Are all of the people actually retaining?
-
-13
-00:00:44.684 --> 00:00:47.076
+8
+00:00:22.195 --> 00:00:24.587
 We need true retention metrics.
 
+9
+00:00:25.237 --> 00:00:30.108
+Meanwhile, Power BI's AI is moving into Microsoft Copilot.
+
+10
+00:00:30.108 --> 00:00:34.638
+Q&A stops working in February, so your team rebuilds either way.
+
+11
+00:00:34.638 --> 00:00:38.844
+It's the moment to decide where your business definitions live.
+
+12
+00:00:39.594 --> 00:00:42.638
+The good news: you already built the foundation.
+
+13
+00:00:42.638 --> 00:00:47.737
+Data 360 holds 1.28M unified guests.
+
 14
-00:00:47.726 --> 00:00:52.121
-At the same time, Microsoft is changing how it sells Power BI.
+00:00:47.737 --> 00:00:51.342
+Tableau Semantics gives every metric one definition.
 
 15
-00:00:52.121 --> 00:00:56.544
-Premium capacity moved to Fabric, and per-user prices went up.
+00:00:51.342 --> 00:00:56.571
+And Tableau Next turns it into dashboards, answers, and actions in Teams.
 
 16
-00:00:56.544 --> 00:01:01.365
-Now Power BI's built-in AI is moving into Microsoft Copilot.
-
-17
-00:01:01.365 --> 00:01:07.837
-Standalone Power BI Copilot ends in January, and Q&A stops working in February.
-
-18
-00:01:07.837 --> 00:01:16.129
-The replacement runs on paid Fabric capacity, so your team rebuilds its natural-language analytics in Q1 either way.
-
-19
-00:01:16.129 --> 00:01:20.889
-It's a natural moment to decide where your business definitions should live.
-
-20
-00:01:21.639 --> 00:01:25.046
-Here's the good news. You already built the foundation.
-
-21
-00:01:25.046 --> 00:01:32.256
-Five Glow systems flow into Data 360, with 1.28M unified guests.
-
-22
-00:01:32.256 --> 00:01:39.360
-Tableau Semantics puts your business definitions right next to them: EFT Member, Lapsed Guest, Tanner-only.
-
-23
-00:01:39.360 --> 00:01:46.574
-And Tableau Next turns them into dashboards, plain-English answers, and actions in Slack and Marketing Cloud.
-
-24
-00:01:47.324 --> 00:01:50.484
+00:00:57.321 --> 00:01:01.396
 How fast? Your first governed dashboard, in about 40 minutes.
 
-25
-00:01:50.484 --> 00:01:54.542
-That's an illustrative target we'll prove on your data.
+17
+00:01:01.396 --> 00:01:04.897
+An illustrative target, with no new pipelines.
 
-26
-00:01:54.542 --> 00:01:59.835
-No new pipelines. No copies of guest data. No capacity to size.
+18
+00:01:05.847 --> 00:01:07.746
+Every week, your team asks:
 
-27
-00:02:00.785 --> 00:02:03.800
-Think about the questions your team asks every week.
+19
+00:01:07.746 --> 00:01:09.386
+Which salons lost members?
 
-28
-00:02:03.800 --> 00:02:07.171
-Which salons lost the most EFT members last month?
+20
+00:01:09.386 --> 00:01:09.566
+Why?
 
-29
-00:02:07.171 --> 00:02:08.728
-Why did they cancel?
+21
+00:01:09.566 --> 00:01:11.316
+Can we win them back?
 
-30
-00:02:08.728 --> 00:02:12.071
-And can we win them back, without exporting a spreadsheet?
-
-31
-00:02:12.071 --> 00:02:16.404
+22
+00:01:11.316 --> 00:01:15.649
 With Tableau Next, you see it, ask it, and act on it, in one place.
 
-32
-00:02:17.354 --> 00:02:20.625
-This site is laid out a little differently, on purpose.
+23
+00:01:16.599 --> 00:01:19.116
+Every screen on this site has two sides.
 
-33
-00:02:20.625 --> 00:02:25.553
-On the left is what your team sees: Tableau Next, Slack, and Marketing Cloud.
+24
+00:01:19.116 --> 00:01:21.136
+Left: what your team sees.
 
-34
-00:02:25.553 --> 00:02:33.675
-On the right is the part that's usually invisible: Data 360 and Tableau Semantics, doing the work underneath.
+25
+00:01:21.136 --> 00:01:25.822
+Right: Data 360 and Tableau Semantics, working underneath.
 
-35
-00:02:33.675 --> 00:02:38.335
-Choose your route. The Short path covers 10 stops, in about 12 minutes.
+26
+00:01:25.822 --> 00:01:30.668
+Take the Short path (~12 min) or the Full run (~25 min).
 
-36
-00:02:38.335 --> 00:02:42.019
-The Full run adds every stop, in about 25.
+27
+00:01:31.118 --> 00:01:33.699
+Click whatever's pulsing to move forward.
 
-37
-00:02:42.569 --> 00:02:45.862
-Click whatever's pulsing to move the story forward.
+28
+00:01:33.699 --> 00:01:35.319
+Build a dashboard live.
 
-38
-00:02:45.862 --> 00:02:49.851
-Here, an analyst builds a governed dashboard while the clock runs.
+29
+00:01:35.319 --> 00:01:37.439
+Ask a question in plain English.
 
-39
-00:02:49.851 --> 00:02:55.056
-Here, anyone asks a question in plain English, and sees how the answer was built.
+30
+00:01:37.439 --> 00:01:39.526
+And act on it, in Teams.
 
-40
-00:02:55.056 --> 00:02:59.027
-And here, an insight in Slack becomes a winback campaign.
-
-41
-00:02:59.577 --> 00:03:02.749
+31
+00:01:40.076 --> 00:01:43.248
 You unified the data. Now let it answer back.

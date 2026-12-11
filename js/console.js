@@ -1,5 +1,5 @@
 /* "What's happening underneath": the right-hand console.
-   Data sources -> Data 360 -> Tableau Semantics -> Tableau Next / Slack / Flow / Marketing Cloud.
+   Data sources -> Data 360 -> Tableau Semantics -> Tableau Next / Microsoft Teams / Flow / Marketing Cloud.
    Everything is driven by the step runner through this API; every async call checks the run token. */
 window.Console = (function () {
   const B = window.GD.brand;
@@ -34,7 +34,7 @@ window.Console = (function () {
 
     nd("dash", "Tableau Next", "dashboards · vizzes", 806, 30, 186, 42, "exp"),
     nd("ask", "Ask your data", "plain-English answers", 806, 92, 186, 42, "exp"),
-    nd("slack", "Slack", "#marketing-insights", 806, 154, 186, 42, "exp"),
+    nd("slack", "Microsoft Teams", "Marketing › Insights", 806, 154, 186, 42, "exp"),
     nd("flow", "Salesforce Flow", "dashboard actions", 806, 216, 186, 42, "exp"),
     nd("mc", "Marketing Cloud", "journeys · segments", 806, 278, 186, 42, "exp"),
 

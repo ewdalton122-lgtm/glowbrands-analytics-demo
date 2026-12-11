@@ -116,7 +116,7 @@ window.Pages = (function () {
         ${box("fab", 20, 120, 190, 60, "Fabric OneLake", "curated Delta tables", "fab")}
         ${box("d360", 350, 100, 390, 100, "Data 360", "Unified Individual · Membership · Visit · Salon DMOs · Consent", "d360 big")}
         ${box("sem", 385, 240, 320, 56, "Tableau Semantics", "one shared semantic model", "sem")}
-        ${box("dash", 40, 350, 230, 56, "Tableau Next dashboards", "", "exp")}${box("conc", 300, 350, 200, 56, "Concierge Q&amp;A", "", "exp")}${box("slk", 530, 350, 200, 56, "Slack + Flows", "", "exp")}${box("mcs", 760, 350, 260, 56, "Marketing Cloud segments", "", "exp")}
+        ${box("dash", 40, 350, 230, 56, "Tableau Next dashboards", "", "exp")}${box("conc", 300, 350, 200, 56, "Concierge Q&amp;A", "", "exp")}${box("slk", 530, 350, 200, 56, "Teams + Flows", "", "exp")}${box("mcs", 760, 350, 260, 56, "Marketing Cloud segments", "", "exp")}
         ${box("pbi", 860, 120, 220, 60, "Power BI (optional)", "keeps running in transition", "pbi" + (transition ? " hl" : " soft"))}
         ${ln("M115 80 L115 120")}${ln("M210 150 L350 150", "zc")}<text x="280" y="138" text-anchor="middle" class="alt">zero copy</text><text x="280" y="172" text-anchor="middle" class="alt">federation (GA)</text>
         ${ln("M545 200 L545 240")}${ln("M455 296 C455 325 155 325 155 350")}${ln("M525 296 L400 350")}${ln("M565 296 L630 350")}${ln("M645 296 C645 325 890 325 890 350")}
@@ -127,7 +127,7 @@ window.Pages = (function () {
       <div class="pg-k">Chapter 7 · The layer underneath</div>
       <div class="arch-h"><h2>${transition ? "No rip-and-replace. Power BI keeps running while you move." : "Same Fabric lakehouse. Analytics where the unified guest lives."}</h2>
         <div class="seg big"><button data-arch="today" class="${today ? "on" : ""}">Today</button><button data-arch="next" class="${today ? "" : "on"}">With Tableau Next</button></div></div>
-      <p class="lede">${today ? "Today, Power BI models live apart from Data 360's unified profile, so two places define the business. Toggle to see the same systems with Tableau Next on Data 360." : transition ? "Keep Fabric as your lakehouse. Data 360 → OneLake sharing (preview) keeps Power BI fed during the transition, so reports don't break while teams move to the shared semantic model." : "Keep Fabric as your lakehouse. Zero copy federation brings curated Delta tables into Data 360, and one shared semantic model powers dashboards, Concierge, Slack, Flows and Marketing Cloud."}</p>
+      <p class="lede">${today ? "Today, Power BI models live apart from Data 360's unified profile, so two places define the business. Toggle to see the same systems with Tableau Next on Data 360." : transition ? "Keep Fabric as your lakehouse. Data 360 → OneLake sharing (preview) keeps Power BI fed during the transition, so reports don't break while teams move to the shared semantic model." : "Keep Fabric as your lakehouse. Zero copy federation brings curated Delta tables into Data 360, and one shared semantic model powers dashboards, Concierge, Teams, Flows and Marketing Cloud."}</p>
       <div class="arch-c"><svg viewBox="0 0 1100 420" class="arch-svg ${today ? "today" : "next"}">${svg}</svg></div>
       ${transition ? `<div class="trans"><div><b>Weeks 1–2</b><span>Pilot on existing Data 360: two dashboards, Concierge on.</span></div><div><b>Q1</b><span>Shared semantic model becomes the source of truth for EFT retention and journeys.</span></div><div><b>Ongoing</b><span>Power BI reports that still matter keep reading OneLake. Retire them on your schedule.</span></div></div>` : ""}
     </div>`;
@@ -140,7 +140,7 @@ window.Pages = (function () {
     ["Cost behavior for AI questions", "Draws down Fabric capacity; more questions use more capacity; usage-based Copilot Credits being introduced", "Predictable; confirm packaging with your Salesforce team"],
     ["Where the “AI business context” lives", "Fabric IQ: Power BI semantic models + OneLake", "Tableau Semantics in Data 360, next to the unified guest, consent and segments", "hl"],
     ["Unified guest profile", "Rebuilt or imported per model", "Native: the Data 360 Unified Individual"],
-    ["Taking action", "Mostly outside the report", "Dashboard actions via Salesforce Flow; Slack; Marketing Cloud segments"],
+    ["Taking action", "Mostly outside the report", "Dashboard actions via Salesforce Flow; Microsoft Teams; Marketing Cloud segments"],
     ["Governance", "Power BI workspace permissions", "Data 360 and Salesforce permissions, same as your CRM data"],
     ["Works with your Microsoft stack", "Native", "Zero copy from OneLake (GA); Data 360 → OneLake sharing (preview)"],
     ["Open to AI assistants", "Fabric IQ MCP Server; ChatGPT and Claude connectors (preview)", "Tableau Next MCP (query governed semantics from tools like Claude)"],
@@ -170,7 +170,7 @@ window.Pages = (function () {
         ["Days 1–2", "Connect", "Enable Tableau Next on your existing Data 360. Confirm the DMOs already mapped (SF_Master_Clients → Individual, Contact Point Email/Phone, membership statuses)."],
         ["Days 3–5", "Model", "Build one shared semantic model: guest, membership, visit, salon. Agree on definitions of EFT Retention, Lapsed Guest and Tanner-only."],
         ["Days 6–8", "Build", "Ship two dashboards: Salon Retention Command Center and Priority Journey Scorecard. Turn on Concierge."],
-        ["Days 9–10", "Share and decide", "Slack digests to marketing, a side-by-side with the Power BI equivalent, and a cost comparison before your Microsoft renewal."],
+        ["Days 9–10", "Share and decide", "Teams digests to marketing, a side-by-side with the Power BI equivalent, and a cost comparison before your Microsoft renewal."],
       ].map((c, i) => `<div class="pl" style="--i:${i}"><small>${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p></div>`).join("")}</div>
       <div class="close-grid">
         <div class="succ"><h4>Success criteria</h4>${["First dashboard in under a day", "One shared EFT retention definition", "5 business questions answered in plain English", "0 new pipelines"].map((t) => `<label><span>✓</span>${t}</label>`).join("")}</div>

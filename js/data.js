@@ -54,11 +54,11 @@ window.GD = (function () {
     logoWhite: "assets/brand/glow-logo-white.png",
     mark: "assets/brand/icon-192.png",
     topTitle: "From Data 360 to Dashboard",
-    topSub: "Data 360 · Tableau Next · Slack · Marketing Cloud",
+    topSub: "Data 360 · Tableau Next · Teams · Marketing Cloud",
     shortLabel: "~12 min · 10 stops",
     fullLabel: "~25 min · all 15 stops",
     legend:
-      "On each screen: left is what your team sees in Tableau Next, Slack and Marketing Cloud. Right is Data 360 and Tableau Semantics, doing the work underneath.",
+      "On each screen: left is what your team sees in Tableau Next, Microsoft Teams and Marketing Cloud. Right is Data 360 and Tableau Semantics, doing the work underneath.",
     brands: {
       "Sun Tan City": { short: "STC", color: "#EF6079", chip: "#FFCC00", logo: "assets/brand/sun-tan-city-dark.svg", logoDark: "assets/brand/sun-tan-city.svg" },
       "Wellness City": { short: "WC", color: "#008877", chip: "#6ECA98", logo: "assets/brand/wellness-city.svg", logoDark: "assets/brand/wellness-city-white.svg" },

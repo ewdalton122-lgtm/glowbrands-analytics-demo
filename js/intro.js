@@ -2,11 +2,11 @@
    The top-bar Intro button brings it back. Captions are drawn from the VTT track so they match the brand. */
 (function () {
   const B = window.GD.brand;
-  const V = "glw014";
+  const V = "glw015";
   const Q = location.search;
   const FORCE = /[?&]intro\b/.test(Q);
   const SKIP = !document.documentElement.classList.contains("ri-boot");
-  const FALLBACK_CH = [{ t: 0, label: "Why Tableau Next" }, { t: 120, label: "How to use this site" }];
+  const FALLBACK_CH = [{ t: 0, label: "Why Tableau Next" }, { t: 76.3, label: "How to use this site" }];
   const ICON = {
     play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',
